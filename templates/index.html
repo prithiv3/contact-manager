@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Manager</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #2563eb;
+        }
+
+        input {
+            width: 95%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .contact {
+            background: #f1f5f9;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+
+        .delete {
+            background: #dc2626;
+            text-decoration: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Contact Manager</h1>
+
+    <h2>Add New Contact</h2>
+
+    <form action="/add" method="POST">
+
+        <input type="text" name="name"
+               placeholder="Enter Name" required>
+
+        <input type="text" name="phone"
+               placeholder="Enter Phone Number" required>
+
+        <input type="email" name="email"
+               placeholder="Enter Email">
+
+        <button type="submit">Add Contact</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Search Contacts</h2>
+
+    <form action="/" method="GET">
+
+        <input type="text" name="search"
+               placeholder="Search by name"
+               value="{{ search }}">
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    <h2>Contact List</h2>
+
+    {% for contact in contacts %}
+
+        <div class="contact">
+
+            <h3>{{ contact.name }}</h3>
+
+            <p>Phone: {{ contact.phone }}</p>
+
+            <p>Email: {{ contact.email }}</p>
+
+            <a class="delete"
+               href="/delete/{{ contact.id }}">
+               Delete
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <p>No contacts found.</p>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
