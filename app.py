@@ -19,11 +19,12 @@ def home():
     else:
         filtered_contacts = contacts
 
-    return render_template(
-        "index.html",
-        contacts=filtered_contacts,
-        search=search
-    )
+   return render_template(
+    "index.html",
+    contacts=filtered_contacts,
+    search=search,
+    total_contacts=len(contacts)
+)
 
 # Add contact
 @app.route("/add", methods=["POST"])
